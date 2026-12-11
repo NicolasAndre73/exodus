@@ -97,6 +97,10 @@ http://192.168.0.XX:8000/remote
 
 Then use **"Add to Home Screen"** to make it feel like an app.
 
+**Or install the Android app**
+
+Open the latest run of the `mobile` workflow in the Actions tab, download the `exodus-android` artifact, unzip it and install `exodus.apk` on your phone (Android asks you to allow installs from that app once). On first launch, type the PC address and the PIN. Each new APK installs over the previous one.
+
 ## 📦 Build for daily use
 
 ```powershell
@@ -149,6 +153,7 @@ Run `setx REMOTE_PIN 1234` and restart the app.
 ```
 ├── pc/                     # Windows control (keys, sleep, shutdown, timer)
 ├── handlers/remote/        # HTTP handlers + phone UI
+├── mobile/                 # Android app (Expo + React Native)
 ├── routes/remote.go        # Remote routes
 └── bootstrap/app.go        # Route registration
 ```
