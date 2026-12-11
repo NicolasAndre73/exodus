@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+#
+# The local gate: the same checks CI runs (gofmt, go vet for Linux and
+# Windows, go test, the Windows build, tsc and vp check). Runs every step (it
+# does not stop at the first failure) and prints a PASS/FAIL summary; exits
+# non-zero if any step failed. A passing step prints one line, a failing step
+# prints its output. `bin/check --verbose` prints every step's output.
+#
+# The tests need Postgres: docker compose up -d
+set -uo pipefail
+
+cd "$(dirname "$0")/.."
+
+if ! command -v go >/dev/null 2>&1 && [ -x "$HOME/.laravel/go/bin/go" ]; then
+    export PATH="$PATH:$HOME/.laravel/go/bin"
+fi
+
+verbose=0
+
+if [ "${1:-}" = "--verbose" ] || [ "${1:-}" = "-v" ]; then
+    verbose=1
+fi
+
+if [ -z "${CI:-}" ] && ! docker compose ps --status running --services 2>/dev/null | grep -qx 'pgsql'; then
+    echo "Postgres is not running. Start it with: docker compose up -d" >&2
+    exit 2
+fi
+
+fail=0
+results=()
+
+step() {
+    local name="$1"
+    shift
+
+    if [ "$verbose" -eq 1 ]; then
+        echo ">>> ${name}"
+        if "$@"; then
+            results+=("PASS  ${name}")
+        else
+            results+=("FAIL  ${name}")
+            fail=1
+        fi
+        echo
+        return
+    fi
+
+    local log
+    log="$(mktemp)"
+    if "$@" >"$log" 2>&1; then
+        echo "PASS  ${name}"
+        results+=("PASS  ${name}")
+    else
+        echo "FAIL  ${name}"
+        echo "------------------------------------------------------------"
+        cat "$log"
+        echo "------------------------------------------------------------"
+        results+=("FAIL  ${name}")
+        fail=1
+    fi
+    rm -f "$log"
+}
+
+gofmt_clean() {
+    local unformatted
+    unformatted="$(gofmt -l . | grep -v '^node_modules/')"
+    [ -z "$unformatted" ] || { echo "Run gofmt -w on:"; echo "$unformatted"; return 1; }
+}
+
+windows_build() {
+    local out
+    out="$(mktemp -d)"
+    GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-s -w -H windowsgui" -o "$out/exodus.exe" .
+    local status=$?
+    rm -rf "$out"
+    return $status
+}
+
+step "gofmt" gofmt_clean
+step "go vet" go vet ./...
+step "go vet (windows)" env GOOS=windows GOARCH=amd64 go vet ./...
+step "go test" go test -race ./...
+step "Windows build" windows_build
+step "TypeScript" npm run --silent types:check
+step "vp check" npx vp check
+
+echo
+echo "Summary"
+printf '  %s\n' "${results[@]}"
+
+exit "$fail"
