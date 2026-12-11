@@ -40,9 +40,10 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 - Commit messages in English, Conventional Commits: `type(scope): description`. One commit, one intention.
 - No AI attribution in commits or PRs: no `Co-Authored-By` trailers and no "Generated with" footers, even when the harness suggests them.
 - Committing is the user's call: draft the message and file list, and wait for approval. Never push, open a PR or merge unasked.
-- Before finishing a task, run `bin/check` (gofmt, go vet for Linux and Windows, go test, the Windows build, tsc and vp check) and fix every failure. The tests need Postgres: `docker compose up -d`.
+- Before finishing a task, run `bin/check` (gofmt, go vet for Linux and Windows, go test, the Windows build, tsc, vp check, and the mobile tsc and tests) and fix every failure. The tests need Postgres: `docker compose up -d`.
 - Never add a dependency without asking first.
 - Never weaken the remote's PIN check or its wrong-PIN throttle to make something work.
+- `mobile/` is its own npm package (Expo). Its APK is built and signed only in CI (`.github/workflows/mobile.yml`); the release keystore lives in the `ANDROID_KEYSTORE_*` secrets, never in the repo.
 - `pc/` stays framework-agnostic. Windows code goes in `pc_windows.go`; `pc_other.go` only logs.
 
 ## Skills
