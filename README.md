@@ -65,9 +65,17 @@ APP_URL=http://192.168.0.XX:8000
 REMOTE_PIN=1234
 SKIP_SECONDS=85
 SEEK_STEP_SECONDS=10
+
+# No database needed on Windows
+DATABASE_URL=
+SESSION_DRIVER=cookie
+CACHE_STORE=memory
+QUEUE_CONNECTION=sync
 ```
 
 > Find your PC's IP with `ipconfig`.
+
+> Developing in WSL or Linux? The tests need Postgres: run `docker compose up -d` and keep the `DATABASE_URL` from `.env.example`.
 
 **3. Open the port in the firewall** (PowerShell as admin)
 

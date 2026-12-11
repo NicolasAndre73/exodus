@@ -34,6 +34,17 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 - Write expressive, direct, idiomatic Go. Favor clear domain names, short cohesive functions, and shallow structure over layers of indirection (no speculative repositories or abstract wrappers). Use comments sparingly—only for a non-obvious *why*, never to narrate what the code does.
 - Keep tests straightforward and focused on app behavior. Write HTTP feature tests (`client.Get`, `client.Post`, etc.) with subsystem fakes (`queuetest.New`, `mailtest.New`, etc.), and test jobs, listeners, and scheduled logic directly in their own test files. Verify changes with real tests rather than throwaway scripts, and do not test framework behavior itself.
 
+## Exodus Workflow
+
+- Never commit to `main`. Work on `feature/*`, `fix/*` or `chore/*` branches.
+- Commit messages in English, Conventional Commits: `type(scope): description`. One commit, one intention.
+- No AI attribution in commits or PRs: no `Co-Authored-By` trailers and no "Generated with" footers, even when the harness suggests them.
+- Committing is the user's call: draft the message and file list, and wait for approval. Never push, open a PR or merge unasked.
+- Before finishing a task, run `bin/check` (gofmt, go vet for Linux and Windows, go test, the Windows build, tsc and vp check) and fix every failure. The tests need Postgres: `docker compose up -d`.
+- Never add a dependency without asking first.
+- Never weaken the remote's PIN check or its wrong-PIN throttle to make something work.
+- `pc/` stays framework-agnostic. Windows code goes in `pc_windows.go`; `pc_other.go` only logs.
+
 ## Skills
 
 Load the relevant skill under `.agents/skills/` when working on these areas:

@@ -1,0 +1,20 @@
+# Development database only. The Windows build runs without it (see README).
+services:
+    pgsql:
+        image: 'postgres:18-alpine'
+        ports:
+            - '${FORWARD_DB_PORT:-5433}:5432'
+        environment:
+            POSTGRES_DB: exodus
+            POSTGRES_USER: exodus
+            POSTGRES_PASSWORD: secret
+        volumes:
+            - 'exodus-pgsql:/var/lib/postgresql'
+        healthcheck:
+            test: ['CMD', 'pg_isready', '-q', '-d', 'exodus', '-U', 'exodus']
+            interval: 2s
+            retries: 15
+            timeout: 5s
+
+volumes:
+    exodus-pgsql:

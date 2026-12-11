@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+        <meta name="theme-color" content="#0d0d10" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-title" content="Exodus" />
+        <meta name="application-name" content="Exodus" />
+        <meta name="format-detection" content="telephone=no" />
+        <link
+            rel="icon"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f47521'/%3E%3Cpath d='M24 18v28l22-14z' fill='%23fff'/%3E%3C/svg%3E"
+        />
+        <title>Exodus</title>
+        <style>
+            :root {
+                --bg: #0d0d10;
+                --card: #17171c;
+                --card-2: #202027;
+                --line: #2a2a33;
+                --text: #f2f2f5;
+                --muted: #8d8d99;
+                --accent: #f47521;
+                --accent-dim: #f4752133;
+                --danger: #e5484d;
+                --ok: #3dd68c;
+                --radius: 20px;
+            }
+            * {
+                box-sizing: border-box;
+                -webkit-tap-highlight-color: transparent;
+            }
+            html,
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--text);
+            }
+            body {
+                font:
+                    16px/1.4 system-ui,
+                    -apple-system,
+                    'Segoe UI',
+                    Roboto,
+                    sans-serif;
+                min-height: 100dvh;
+                padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+                user-select: none;
+                -webkit-user-select: none;
+            }
+            main {
+                max-width: 440px;
+                margin: 0 auto;
+                display: grid;
+                gap: 14px;
+            }
+            button {
+                font: inherit;
+                color: inherit;
+                border: 0;
+                cursor: pointer;
+                background: var(--card);
+                border-radius: var(--radius);
+                touch-action: manipulation;
+                transition:
+                    transform 0.08s ease,
+                    background-color 0.15s ease;
+            }
+            button:active {
+                transform: scale(0.96);
+            }
+            button:focus-visible {
+                outline: 2px solid var(--accent);
+                outline-offset: 2px;
+            }
+            svg {
+                width: 28px;
+                height: 28px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 2;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+            header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 4px 2px 6px;
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-weight: 700;
+                font-size: 20px;
+                letter-spacing: 0.3px;
+            }
+            .dot {
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                background: var(--muted);
+                box-shadow: 0 0 0 4px #ffffff10;
+                transition: background-color 0.2s;
+            }
+            .dot.online {
+                background: var(--ok);
+                box-shadow: 0 0 0 4px #3dd68c22;
+            }
+            .dot.offline {
+                background: var(--danger);
+                box-shadow: 0 0 0 4px #e5484d22;
+            }
+            .pin-button {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                padding: 10px 14px;
+                border-radius: 999px;
+                background: var(--card);
+                color: var(--muted);
+                font-size: 14px;
+            }
+            .pin-button svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .play {
+                height: 38vh;
+                min-height: 200px;
+                max-height: 300px;
+                display: grid;
+                place-items: center;
+                background: radial-gradient(120% 120% at 50% 0%, #ff8a3d 0%, var(--accent) 55%, #c95812 100%);
+                color: #fff;
+                border-radius: 28px;
+                box-shadow: 0 12px 40px -12px #f4752188;
+            }
+            .play svg {
+                width: 96px;
+                height: 96px;
+                fill: #fff;
+                stroke: none;
+            }
+            .play span {
+                display: block;
+                margin-top: 4px;
+                font-weight: 600;
+                opacity: 0.9;
+            }
+
+            .row {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+            }
+            .row button {
+                height: 84px;
+                display: grid;
+                place-items: center;
+            }
+
+            .skip {
+                height: 72px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                font-weight: 600;
+                font-size: 18px;
+                border: 1px solid var(--accent-dim);
+            }
+            .skip svg {
+                color: var(--accent);
+            }
+
+            .card {
+                background: var(--card);
+                border-radius: var(--radius);
+                padding: 16px;
+                display: grid;
+                gap: 14px;
+            }
+            .card h2 {
+                margin: 0;
+                font-size: 15px;
+                font-weight: 600;
+                color: var(--muted);
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .card h2 svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .toggle {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                background: var(--bg);
+                border-radius: 14px;
+                padding: 4px;
+            }
+            .toggle button {
+                height: 44px;
+                border-radius: 11px;
+                background: transparent;
+                color: var(--muted);
+                font-weight: 600;
+            }
+            .toggle button[aria-pressed='true'] {
+                background: var(--card-2);
+                color: var(--text);
+            }
+
+            .chips {
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                gap: 8px;
+            }
+            .chips button {
+                height: 52px;
+                border-radius: 14px;
+                background: var(--card-2);
+                font-weight: 700;
+                font-variant-numeric: tabular-nums;
+            }
+            .chips button small {
+                display: block;
+                font-size: 11px;
+                font-weight: 500;
+                color: var(--muted);
+            }
+
+            .countdown {
+                display: none;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 12px 12px 12px 16px;
+                border-radius: 14px;
+                background: var(--accent-dim);
+            }
+            .countdown.active {
+                display: flex;
+            }
+            .countdown .time {
+                font-size: 32px;
+                font-weight: 700;
+                font-variant-numeric: tabular-nums;
+                letter-spacing: 0.5px;
+            }
+            .countdown .label {
+                font-size: 13px;
+                color: var(--muted);
+            }
+            .countdown button {
+                height: 48px;
+                padding: 0 18px;
+                border-radius: 12px;
+                background: var(--card-2);
+                font-weight: 600;
+            }
+
+            .power {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            .power button {
+                height: 64px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                font-weight: 600;
+                color: var(--muted);
+            }
+            .power button svg {
+                width: 22px;
+                height: 22px;
+            }
+            .power button.armed {
+                background: var(--danger);
+                color: #fff;
+                animation: pulse 1s ease-in-out infinite;
+            }
+            @keyframes pulse {
+                50% {
+                    box-shadow: 0 0 0 6px #e5484d33;
+                }
+            }
+
+            .toasts {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: max(20px, env(safe-area-inset-bottom));
+                display: grid;
+                justify-items: center;
+                gap: 8px;
+                pointer-events: none;
+                padding: 0 16px;
+            }
+            .toast {
+                background: #2b2b33;
+                color: var(--text);
+                padding: 12px 18px;
+                border-radius: 14px;
+                font-size: 15px;
+                box-shadow: 0 10px 30px -10px #000;
+                animation: rise 0.2s ease-out;
+                max-width: 440px;
+            }
+            .toast.error {
+                background: var(--danger);
+                color: #fff;
+            }
+            @keyframes rise {
+                from {
+                    opacity: 0;
+                    transform: translateY(8px);
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                * {
+                    animation: none !important;
+                    transition: none !important;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <header>
+                <div class="brand"><span class="dot" id="dot" title="Connecting"></span>Exodus</div>
+                <button class="pin-button" id="pin" type="button" aria-label="Change PIN">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="4" y="11" width="16" height="10" rx="2" />
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                    </svg>
+                    PIN
+                </button>
+            </header>
+
+            <button class="play" type="button" data-action="play-pause" aria-label="Play or pause">
+                <div>
+                    <svg viewBox="0 0 24 24"><path d="M5 4h4v16H5zM14 4l7 8-7 8z" /></svg>
+                    <span>Play / Pause</span>
+                </div>
+            </button>
+
+            <div class="row">
+                <button type="button" data-action="vol-down" aria-label="Volume down">
+                    <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM16 12h5" /></svg>
+                </button>
+                <button type="button" data-action="mute" aria-label="Mute">
+                    <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6" /></svg>
+                </button>
+                <button type="button" data-action="vol-up" aria-label="Volume up">
+                    <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM16 12h6M19 9v6" /></svg>
+                </button>
+            </div>
+
+            <button class="skip" type="button" data-action="skip">
+                <svg viewBox="0 0 24 24"><path d="m5 5 7 7-7 7M13 5l7 7-7 7" /></svg>
+                Skip intro
+            </button>
+
+            <section class="card" aria-labelledby="timer-title">
+                <h2 id="timer-title">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="13" r="8" />
+                        <path d="M12 9v4l2 2M9 2h6" />
+                    </svg>
+                    Sleep timer
+                </h2>
+                <div class="toggle" role="group" aria-label="When the timer ends">
+                    <button type="button" data-mode="sleep" aria-pressed="true">Sleep</button>
+                    <button type="button" data-mode="shutdown" aria-pressed="false">Shut down</button>
+                </div>
+                <div class="chips">
+                    <button type="button" data-minutes="15">15<small>min</small></button>
+                    <button type="button" data-minutes="30">30<small>min</small></button>
+                    <button type="button" data-minutes="45">45<small>min</small></button>
+                    <button type="button" data-minutes="60">60<small>min</small></button>
+                    <button type="button" data-minutes="90">90<small>min</small></button>
+                </div>
+                <div class="countdown" id="countdown" aria-live="polite">
+                    <div>
+                        <div class="time" id="countdown-time">00:00</div>
+                        <div class="label" id="countdown-label"></div>
+                    </div>
+                    <button type="button" data-action="cancel">Cancel</button>
+                </div>
+            </section>
+
+            <div class="power">
+                <button type="button" data-confirm="sleep">
+                    <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+                    <span>Sleep</span>
+                </button>
+                <button type="button" data-confirm="shutdown">
+                    <svg viewBox="0 0 24 24"><path d="M12 2v10M18.4 6.6a9 9 0 1 1-12.8 0" /></svg>
+                    <span>Shut down</span>
+                </button>
+            </div>
+        </main>
+
+        <div class="toasts" id="toasts" aria-live="assertive"></div>
+
+        <script>
+            (() => {
+                const PIN_KEY = 'exodus.pin';
+                const POLL_MS = 15000;
+                const CONFIRM_MS = 3000;
+
+                const dot = document.getElementById('dot');
+                const countdown = document.getElementById('countdown');
+                const countdownTime = document.getElementById('countdown-time');
+                const countdownLabel = document.getElementById('countdown-label');
+                const toasts = document.getElementById('toasts');
+
+                let mode = 'sleep';
+                let timer = null;
+                let clockSkew = 0;
+                let tick = null;
+
+                const messages = {
+                    'play-pause': 'Play / Pause',
+                    'vol-up': 'Volume up',
+                    'vol-down': 'Volume down',
+                    mute: 'Mute toggled',
+                    skip: 'Skipping intro',
+                    sleep: 'Going to sleep',
+                    shutdown: 'Shutting down in 10s. Tap Cancel to stop it.',
+                    cancel: 'Cancelled',
+                };
+
+                function buzz() {
+                    if (navigator.vibrate) navigator.vibrate(15);
+                }
+
+                function toast(text, isError = false) {
+                    const el = document.createElement('div');
+                    el.className = isError ? 'toast error' : 'toast';
+                    el.textContent = text;
+                    toasts.append(el);
+                    setTimeout(() => el.remove(), 2600);
+                }
+
+                function setOnline(online) {
+                    dot.classList.toggle('online', online);
+                    dot.classList.toggle('offline', !online);
+                    dot.title = online ? 'Online' : 'Offline';
+                }
+
+                function askPin(reason) {
+                    const pin = prompt(reason || 'Enter your Exodus PIN', '');
+                    if (pin === null) return false;
+                    localStorage.setItem(PIN_KEY, pin.trim());
+                    return true;
+                }
+
+                async function call(method, path, retry = true) {
+                    let res;
+                    try {
+                        res = await fetch(path, {
+                            method,
+                            headers: { 'X-Pin': localStorage.getItem(PIN_KEY) || '', Accept: 'application/json' },
+                            cache: 'no-store',
+                        });
+                    } catch {
+                        setOnline(false);
+                        throw new Error('PC is offline');
+                    }
+
+                    setOnline(true);
+
+                    if (res.status === 401) {
+                        if (retry && askPin('Wrong PIN. Enter your Exodus PIN')) return call(method, path, false);
+                        throw new Error('Wrong PIN');
+                    }
+                    if (res.status === 429) throw new Error('Too many wrong PINs. Wait a minute.');
+                    if (!res.ok) throw new Error('Something went wrong (' + res.status + ')');
+
+                    const serverDate = Date.parse(res.headers.get('Date') || '');
+                    if (!Number.isNaN(serverDate)) clockSkew = serverDate - Date.now();
+
+                    const state = await res.json();
+                    render(state);
+                    return state;
+                }
+
+                function render(state) {
+                    timer = state && state.timer ? state.timer : null;
+                    countdown.classList.toggle('active', timer !== null);
+                    if (timer) {
+                        countdownLabel.textContent = timer.mode === 'shutdown' ? 'until shut down' : 'until sleep';
+                        if (!tick) tick = setInterval(updateCountdown, 1000);
+                        updateCountdown();
+                    } else if (tick) {
+                        clearInterval(tick);
+                        tick = null;
+                    }
+                }
+
+                function updateCountdown() {
+                    if (!timer) return;
+                    const left = Math.max(0, Date.parse(timer.endsAt) - (Date.now() + clockSkew));
+                    const total = Math.ceil(left / 1000);
+                    const h = Math.floor(total / 3600);
+                    const m = Math.floor((total % 3600) / 60);
+                    const s = total % 60;
+                    const pad = (n) => String(n).padStart(2, '0');
+                    countdownTime.textContent = h > 0 ? h + ':' + pad(m) + ':' + pad(s) : pad(m) + ':' + pad(s);
+                    if (left === 0) setTimeout(refresh, 1500);
+                }
+
+                async function refresh(askOnWrongPin = false) {
+                    try {
+                        await call('GET', '/remote/status', askOnWrongPin);
+                    } catch {
+                        // The status dot already shows whether the PC answered...
+                    }
+                }
+
+                async function run(action) {
+                    buzz();
+                    try {
+                        await call('POST', '/remote/' + action);
+                        toast(messages[action] || 'Done');
+                    } catch (err) {
+                        toast(err.message, true);
+                    }
+                }
+
+                document.querySelectorAll('[data-action]').forEach((button) => {
+                    button.addEventListener('click', () => run(button.dataset.action));
+                });
+
+                document.querySelectorAll('[data-mode]').forEach((button) => {
+                    button.addEventListener('click', () => {
+                        buzz();
+                        mode = button.dataset.mode;
+                        document
+                            .querySelectorAll('[data-mode]')
+                            .forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+                    });
+                });
+
+                document.querySelectorAll('[data-minutes]').forEach((button) => {
+                    button.addEventListener('click', async () => {
+                        buzz();
+                        const minutes = button.dataset.minutes;
+                        try {
+                            await call('POST', '/remote/timer/' + mode + '/' + minutes);
+                            toast((mode === 'shutdown' ? 'Shutting down' : 'Sleeping') + ' in ' + minutes + ' min');
+                        } catch (err) {
+                            toast(err.message, true);
+                        }
+                    });
+                });
+
+                document.querySelectorAll('[data-confirm]').forEach((button) => {
+                    const label = button.querySelector('span');
+                    const original = label.textContent;
+                    let disarm = null;
+
+                    button.addEventListener('click', () => {
+                        if (disarm) {
+                            clearTimeout(disarm);
+                            disarm = null;
+                            button.classList.remove('armed');
+                            label.textContent = original;
+                            run(button.dataset.confirm);
+                            return;
+                        }
+                        buzz();
+                        button.classList.add('armed');
+                        label.textContent = 'Tap again';
+                        disarm = setTimeout(() => {
+                            disarm = null;
+                            button.classList.remove('armed');
+                            label.textContent = original;
+                        }, CONFIRM_MS);
+                    });
+                });
+
+                document.getElementById('pin').addEventListener('click', () => {
+                    buzz();
+                    if (askPin()) refresh();
+                });
+
+                document.addEventListener('visibilitychange', () => {
+                    if (document.visibilityState === 'visible') refresh();
+                });
+
+                setInterval(() => {
+                    if (document.visibilityState === 'visible') refresh();
+                }, POLL_MS);
+
+                if (!localStorage.getItem(PIN_KEY)) askPin();
+                refresh(true);
+            })();
+        </script>
+    </body>
+</html>
