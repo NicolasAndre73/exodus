@@ -1,0 +1,34 @@
+{
+    "name": "exodus-mobile",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Exodus for Android: the phone remote for the Windows PC (Expo + React Native)",
+    "main": "index.ts",
+    "scripts": {
+        "start": "expo start",
+        "android": "expo run:android",
+        "typecheck": "tsc --noEmit",
+        "test": "jest"
+    },
+    "dependencies": {
+        "@expo/vector-icons": "15.0.2",
+        "expo": "58.0.23",
+        "expo-build-properties": "58.0.12",
+        "expo-haptics": "58.0.8",
+        "expo-secure-store": "58.0.4",
+        "expo-status-bar": "58.0.6",
+        "react": "19.3.0",
+        "react-native": "0.88.1",
+        "react-native-safe-area-context": "5.11.1"
+    },
+    "devDependencies": {
+        "@types/jest": "30.0.0",
+        "@types/react": "19.3.3",
+        "jest": "30.5.2",
+        "jest-expo": "58.0.16",
+        "typescript": "6.0.3"
+    },
+    "jest": {
+        "preset": "jest-expo"
+    }
+}

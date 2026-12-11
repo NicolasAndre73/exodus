@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 #
 # The local gate: the same checks CI runs (gofmt, go vet for Linux and
-# Windows, go test, the Windows build, tsc and vp check). Runs every step (it
-# does not stop at the first failure) and prints a PASS/FAIL summary; exits
-# non-zero if any step failed. A passing step prints one line, a failing step
-# prints its output. `bin/check --verbose` prints every step's output.
+# Windows, go test, the Windows build, tsc, vp check, and the mobile app's
+# tsc and tests). Runs every step (it does not stop at the first failure)
+# and prints a PASS/FAIL summary; exits non-zero if any step failed. A
+# passing step prints one line, a failing step prints its output.
+# `bin/check --verbose` prints every step's output.
 #
 # The tests need Postgres: docker compose up -d
 set -uo pipefail
@@ -83,6 +84,8 @@ step "go test" go test -race ./...
 step "Windows build" windows_build
 step "TypeScript" npm run --silent types:check
 step "vp check" npx vp check
+step "mobile: TypeScript" npm --prefix mobile run --silent typecheck
+step "mobile: tests" npm --prefix mobile test --silent -- --ci
 
 echo
 echo "Summary"
